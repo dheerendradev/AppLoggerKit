@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: swift build -c release
+      - name: Unit tests
+        run: swift test
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package tests on iOS Simulator
+        run: |
+          xcodebuild test \
+            -scheme AppLoggerKit-Package \
+            -destination 'platform=iOS Simulator,name=iPhone 16'
+      - name: Sample app UI tests
+        run: |
+          xcodebuild test \
+            -project Examples/LoggerDemo/LoggerDemo.xcodeproj \
+            -scheme LoggerDemo \
+            -destination 'platform=iOS Simulator,name=iPhone 16'
+
+  benchmarks:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run benchmarks (report only)
+        run: swift run -c release --package-path Benchmarks 20000
