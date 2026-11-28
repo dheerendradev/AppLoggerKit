@@ -19,7 +19,7 @@ No third-party dependencies.
 In Xcode, choose **File ▸ Add Package Dependencies…**, enter the repository URL, and add the products you need. Or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/eeshuu/AppLoggerKit.git", from: "1.0.0"),
+.package(url: "https://github.com/dheerendradev/AppLoggerKit.git", from: "1.0.0"),
 // …
 .target(name: "App", dependencies: [
     .product(name: "AppLoggerCore", package: "AppLoggerKit"),
